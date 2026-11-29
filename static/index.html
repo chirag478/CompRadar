@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body class="theme-dark">
   <!-- Top App Navigation -->
@@ -49,7 +49,7 @@
       </div>
 
       <div class="header-right-actions">
-        <button id="themeToggleBtn" class="btn btn-ghost" title="Theme: System (Click to switch)">
+        <button id="themeToggleBtn" class="btn btn-ghost" title="Theme: System (Click to switch)" aria-label="Switch color theme">
           <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="icon-sm">
             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
             <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -57,7 +57,7 @@
           </svg>
         </button>
 
-        <button id="installAppBtn" class="btn btn-outline hidden" title="Install CompRadar App" style="display: none;">
+        <button id="installAppBtn" class="btn btn-outline hidden" title="Install CompRadar App" aria-label="Install CompRadar App" style="display: none;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="icon-sm">
             <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
             <line x1="12" y1="18" x2="12.01" y2="18"></line>
@@ -65,7 +65,7 @@
           <span>Install</span>
         </button>
 
-        <button id="importModalBtn" class="btn btn-ghost" title="Import from CSV">
+        <button id="importModalBtn" class="btn btn-ghost" title="Import from CSV" aria-label="Import competitions from CSV">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="icon-sm">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -73,7 +73,7 @@
         </button>
 
         <div class="export-dropdown-wrapper">
-          <button id="exportBtn" class="btn btn-ghost">
+          <button id="exportBtn" class="btn btn-ghost" aria-label="Export competitions">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="icon-sm">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -145,7 +145,7 @@
         </svg>
         <input type="text" id="searchInput" placeholder="Search competitions by title, institute (IIM, XLRI, IIT), keywords (AI, Growth, Supply Chain)..." autocomplete="off" spellcheck="false">
         <span class="search-kbd-hint">/</span>
-        <button id="clearSearch" class="search-clear-btn hidden" title="Clear search">&times;</button>
+        <button id="clearSearch" class="search-clear-btn hidden" title="Clear search" aria-label="Clear search">&times;</button>
       </div>
 
       <!-- View & Sort Controls -->
@@ -439,7 +439,7 @@
   <aside id="detailsDrawer" class="details-drawer hidden">
     <div class="drawer-header">
       <div class="drawer-badges" id="drawerBadges"></div>
-      <button id="closeDrawerBtn" class="btn-icon-subtle" title="Close Drawer">&times;</button>
+      <button id="closeDrawerBtn" class="btn-icon-subtle" title="Close Drawer" aria-label="Close details drawer">&times;</button>
     </div>
     <div class="drawer-body">
       <div class="drawer-hero">
@@ -614,6 +614,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <!-- App Script -->
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

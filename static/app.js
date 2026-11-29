@@ -787,6 +787,9 @@ function renderOpportunities(items) {
   }
 }
 
+const WA_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="icon-xs" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const EXT_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="icon-xs" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
 // High-Density Data Table View with DocumentFragment batching
 function renderListView(items) {
   const fragment = document.createDocumentFragment();
@@ -856,14 +859,14 @@ function renderListView(items) {
         ${rewardHtml}
       </div>
       <div class="row-actions">
-        <button class="btn-icon-subtle bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" title="${isBookmarked ? 'Saved (Press s)' : 'Save (Press s)'}">
+        <button class="btn-icon-subtle bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" title="${isBookmarked ? 'Saved (Press s)' : 'Save (Press s)'}" aria-label="${isBookmarked ? 'Remove bookmark' : 'Bookmark competition'}">
           ${isBookmarked ? '★' : '☆'}
         </button>
-        <button class="btn-icon-subtle share-wa-btn" title="Copy for WhatsApp (Press w)">
-          💬
+        <button class="btn-icon-subtle share-wa-btn" title="Pitch on WhatsApp (Press w)" aria-label="Pitch on WhatsApp">
+          ${WA_ICON_SVG}
         </button>
-        <a href="${opp.url}" target="_blank" rel="noopener noreferrer" class="btn-icon-subtle" title="Open Page ↗ (Press o)">
-          ↗
+        <a href="${opp.url}" target="_blank" rel="noopener noreferrer" class="btn-icon-subtle" title="Open Official Portal (Press o)" aria-label="Open official competition portal">
+          ${EXT_ICON_SVG}
         </a>
       </div>
     `;
@@ -908,7 +911,7 @@ function renderGridView(items) {
               ${stageTagHtml}
             </div>
           </div>
-          <button class="btn-icon-subtle bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" title="${isBookmarked ? 'Saved' : 'Save'}">
+          <button class="btn-icon-subtle bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" title="${isBookmarked ? 'Saved' : 'Save'}" aria-label="${isBookmarked ? 'Remove bookmark' : 'Bookmark competition'}">
             ${isBookmarked ? '★' : '☆'}
           </button>
         </div>
@@ -940,11 +943,11 @@ function renderGridView(items) {
       </div>
 
       <div class="card-footer-strip">
-        <button class="btn-icon-subtle share-wa-btn" title="Copy for WhatsApp">
-          💬
+        <button class="btn-icon-subtle share-wa-btn" title="Pitch on WhatsApp" aria-label="Pitch on WhatsApp">
+          ${WA_ICON_SVG}
         </button>
         <a href="${opp.url}" target="_blank" rel="noopener noreferrer" class="apply-button-direct">
-          Open Official Portal ↗
+          Open Official Portal
         </a>
       </div>
     `;
