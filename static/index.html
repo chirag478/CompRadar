@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body class="theme-dark">
   <!-- Top App Navigation -->
@@ -610,10 +610,23 @@
     </div>
   </div>
 
+  <!-- Mobile-Only Initial Install Prompt Banner -->
+  <div id="mobileInstallBanner" class="mobile-install-banner hidden" role="dialog" aria-label="Install CompRadar App">
+    <img src="/icon-192.png" alt="CompRadar icon" class="mobile-install-icon" width="40" height="40">
+    <div class="mobile-install-text">
+      <div class="mobile-install-title">Install CompRadar</div>
+      <div class="mobile-install-sub" id="mobileInstallSub">Add to your home screen for quick radar access</div>
+    </div>
+    <div class="mobile-install-actions">
+      <button type="button" id="mobileInstallActionBtn" class="btn btn-accent mobile-install-cta">Install</button>
+      <button type="button" id="mobileInstallCloseBtn" class="btn-icon-subtle" aria-label="Dismiss install prompt">&times;</button>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
   <!-- App Script -->
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>

@@ -1335,9 +1335,36 @@ if (systemThemeMq) {
 
 applyTheme(localStorage.getItem('compradar_theme') || 'system', false);
 
-// Register Service Worker & 1-Tap PWA Install Prompt
+// Register Service Worker & Mobile-Only Initial PWA Install Prompt
 let deferredInstallPrompt = null;
 const installAppBtn = document.getElementById('installAppBtn');
+const mobileInstallBanner = document.getElementById('mobileInstallBanner');
+const mobileInstallSub = document.getElementById('mobileInstallSub');
+const mobileInstallActionBtn = document.getElementById('mobileInstallActionBtn');
+const mobileInstallCloseBtn = document.getElementById('mobileInstallCloseBtn');
+
+const isMobileViewport = () => window.matchMedia('(max-width: 768px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isStandalonePwa = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIosDevice = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.MSStream;
+
+function showMobileInstallPrompt(mode) {
+  if (!mobileInstallBanner || !isMobileViewport() || isStandalonePwa()) return;
+  if (localStorage.getItem('compradar_install_dismissed') === '1') return;
+
+  if (mode === 'ios') {
+    if (mobileInstallSub) mobileInstallSub.textContent = "Tap Share ↑ then 'Add to Home Screen'";
+    if (mobileInstallActionBtn) mobileInstallActionBtn.textContent = 'Got it';
+  } else {
+    if (mobileInstallSub) mobileInstallSub.textContent = 'Add to your home screen for quick radar access';
+    if (mobileInstallActionBtn) mobileInstallActionBtn.textContent = 'Install';
+  }
+  mobileInstallBanner.classList.remove('hidden');
+}
+
+function dismissMobileInstallPrompt() {
+  if (mobileInstallBanner) mobileInstallBanner.classList.add('hidden');
+  localStorage.setItem('compradar_install_dismissed', '1');
+}
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -1345,6 +1372,36 @@ window.addEventListener('beforeinstallprompt', (e) => {
   if (installAppBtn) {
     installAppBtn.style.display = 'inline-flex';
     installAppBtn.classList.remove('hidden');
+  }
+  setTimeout(() => showMobileInstallPrompt('native'), 1000);
+});
+
+if (mobileInstallActionBtn) {
+  mobileInstallActionBtn.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (installAppBtn) installAppBtn.style.display = 'none';
+      if (mobileInstallBanner) mobileInstallBanner.classList.add('hidden');
+      if (outcome === 'accepted') {
+        localStorage.setItem('compradar_install_dismissed', '1');
+        showToast('Installing CompRadar App...');
+      }
+    } else {
+      dismissMobileInstallPrompt();
+    }
+  });
+}
+
+if (mobileInstallCloseBtn) {
+  mobileInstallCloseBtn.addEventListener('click', dismissMobileInstallPrompt);
+}
+
+// iOS Safari fallback (iOS has no beforeinstallprompt event)
+window.addEventListener('load', () => {
+  if (isIosDevice() && isMobileViewport() && !isStandalonePwa()) {
+    setTimeout(() => showMobileInstallPrompt('ios'), 1200);
   }
 });
 
@@ -1355,6 +1412,7 @@ if (installAppBtn) {
     const { outcome } = await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
     installAppBtn.style.display = 'none';
+    if (mobileInstallBanner) mobileInstallBanner.classList.add('hidden');
     if (outcome === 'accepted') {
       showToast('Installing CompRadar App...');
     }
@@ -1364,6 +1422,7 @@ if (installAppBtn) {
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
   if (installAppBtn) installAppBtn.style.display = 'none';
+  if (mobileInstallBanner) mobileInstallBanner.classList.add('hidden');
 });
 
 if ('serviceWorker' in navigator) {
