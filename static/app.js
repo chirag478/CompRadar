@@ -1335,9 +1335,9 @@ if (systemThemeMq) {
 
 applyTheme(localStorage.getItem('compradar_theme') || 'system', false);
 
-// Register Service Worker & Mobile-Only Initial PWA Install Prompt
+// Register Service Worker & Mobile-Only Initial PWA Install Prompt (shows on every mobile reload until installed)
 let deferredInstallPrompt = null;
-const installAppBtn = document.getElementById('installAppBtn');
+let mobileBannerDismissedThisLoad = false;
 const mobileInstallBanner = document.getElementById('mobileInstallBanner');
 const mobileInstallSub = document.getElementById('mobileInstallSub');
 const mobileInstallActionBtn = document.getElementById('mobileInstallActionBtn');
@@ -1348,32 +1348,30 @@ const isStandalonePwa = () => window.matchMedia('(display-mode: standalone)').ma
 const isIosDevice = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.MSStream;
 
 function showMobileInstallPrompt(mode) {
-  if (!mobileInstallBanner || !isMobileViewport() || isStandalonePwa()) return;
-  if (localStorage.getItem('compradar_install_dismissed') === '1') return;
+  if (!mobileInstallBanner || !isMobileViewport() || isStandalonePwa() || mobileBannerDismissedThisLoad) return;
 
   if (mode === 'ios') {
     if (mobileInstallSub) mobileInstallSub.textContent = "Tap Share ↑ then 'Add to Home Screen'";
     if (mobileInstallActionBtn) mobileInstallActionBtn.textContent = 'Got it';
-  } else {
+  } else if (mode === 'native' && deferredInstallPrompt) {
     if (mobileInstallSub) mobileInstallSub.textContent = 'Add to your home screen for quick radar access';
     if (mobileInstallActionBtn) mobileInstallActionBtn.textContent = 'Install';
+  } else {
+    if (mobileInstallSub) mobileInstallSub.textContent = "Open browser menu (⋮) → 'Add to Home screen'";
+    if (mobileInstallActionBtn) mobileInstallActionBtn.textContent = 'Got it';
   }
   mobileInstallBanner.classList.remove('hidden');
 }
 
-function dismissMobileInstallPrompt() {
+function dismissMobileInstallPromptForSession() {
+  mobileBannerDismissedThisLoad = true;
   if (mobileInstallBanner) mobileInstallBanner.classList.add('hidden');
-  localStorage.setItem('compradar_install_dismissed', '1');
 }
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  if (installAppBtn) {
-    installAppBtn.style.display = 'inline-flex';
-    installAppBtn.classList.remove('hidden');
-  }
-  setTimeout(() => showMobileInstallPrompt('native'), 1000);
+  setTimeout(() => showMobileInstallPrompt('native'), 600);
 });
 
 if (mobileInstallActionBtn) {
@@ -1382,46 +1380,37 @@ if (mobileInstallActionBtn) {
       deferredInstallPrompt.prompt();
       const { outcome } = await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
-      if (installAppBtn) installAppBtn.style.display = 'none';
       if (mobileInstallBanner) mobileInstallBanner.classList.add('hidden');
       if (outcome === 'accepted') {
-        localStorage.setItem('compradar_install_dismissed', '1');
         showToast('Installing CompRadar App...');
       }
     } else {
-      dismissMobileInstallPrompt();
+      dismissMobileInstallPromptForSession();
     }
   });
 }
 
 if (mobileInstallCloseBtn) {
-  mobileInstallCloseBtn.addEventListener('click', dismissMobileInstallPrompt);
+  mobileInstallCloseBtn.addEventListener('click', dismissMobileInstallPromptForSession);
 }
 
-// iOS Safari fallback (iOS has no beforeinstallprompt event)
+// Show on every mobile page load if not yet installed
 window.addEventListener('load', () => {
-  if (isIosDevice() && isMobileViewport() && !isStandalonePwa()) {
-    setTimeout(() => showMobileInstallPrompt('ios'), 1200);
+  if (isMobileViewport() && !isStandalonePwa()) {
+    setTimeout(() => {
+      if (deferredInstallPrompt) {
+        showMobileInstallPrompt('native');
+      } else if (isIosDevice()) {
+        showMobileInstallPrompt('ios');
+      } else {
+        showMobileInstallPrompt('fallback');
+      }
+    }, 1100);
   }
 });
 
-if (installAppBtn) {
-  installAppBtn.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    const { outcome } = await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    installAppBtn.style.display = 'none';
-    if (mobileInstallBanner) mobileInstallBanner.classList.add('hidden');
-    if (outcome === 'accepted') {
-      showToast('Installing CompRadar App...');
-    }
-  });
-}
-
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
-  if (installAppBtn) installAppBtn.style.display = 'none';
   if (mobileInstallBanner) mobileInstallBanner.classList.add('hidden');
 });
 

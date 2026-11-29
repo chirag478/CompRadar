@@ -2090,7 +2090,7 @@ body {
     flex-shrink: 0;
   }
 
-  #installAppBtn span,
+  #themeToggleBtn span,
   #importModalBtn span,
   #exportBtn span,
   #shortcutsBtn {
@@ -2098,7 +2098,6 @@ body {
   }
 
   #themeToggleBtn,
-  #installAppBtn,
   #importModalBtn,
   #exportBtn {
     padding: 0.45rem 0.55rem;

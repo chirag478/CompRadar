@@ -1,12 +1,12 @@
 // CompRadar Service Worker
 // Enables offline shell caching & smooth mobile PWA experience
 
-const CACHE_NAME = 'compradar-v22';
+const CACHE_NAME = 'compradar-v23';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/style.css?v=22',
-  '/app.js?v=22',
+  '/style.css?v=23',
+  '/app.js?v=23',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png'
